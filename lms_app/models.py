@@ -24,19 +24,21 @@ class reader(models.Model):  # Capitalized model name for convention
     def __str__(self):
         return self.reader_name
 
-
 class Bag(models.Model):
     reader = models.OneToOneField(reader, on_delete=models.CASCADE)
-    # books field temporarily removed
+    books = models.ManyToManyField(Book, blank=True)  # ✅ This fixes your error
+
     def __str__(self):
         return f"{self.reader.reader_name}'s Bag"
 
 class BagItem(models.Model):
-    bag = models.ForeignKey(Bag, on_delete=models.CASCADE, related_name="items")
-    book = models.ForeignKey(Book, on_delete=models.PROTECT)  # Changed from CASCADE to PROTECT
+    reader = models.ForeignKey(reader, on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    added_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.book.title} in {self.bag.reader.reader_name}'s Bag"
+        return f"{self.reader.reader_name} - {self.book.title}"
+
 
 
 

@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from django.contrib import messages
 
 # Create your views here.
 @login_required
@@ -114,3 +115,17 @@ def register(request):
         reader.objects.create(user=user, reader_name=username)
         return redirect('login')
     return render(request, 'register.html')
+
+@login_required
+def remove_from_bag(request, book_id):
+    bag = get_object_or_404(Bag, user=request.user)
+    book = get_object_or_404(Book, id=book_id)
+    bag.books.remove(book)  # just unlink it
+    return redirect('my_bag')  # replace with your bag page name
+
+@login_required
+def delete_from_bag(request, bag_item_id):
+    bag_item = get_object_or_404(Bag, id=bag_item_id)
+    bag_item.delete()
+    messages.success(request, "Book removed from your bag.")
+    return redirect('my_bag')  # Adjust with your actual bag view name
