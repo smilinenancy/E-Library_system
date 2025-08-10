@@ -1,0 +1,49 @@
+{% extends "index.html" %}
+{% load static %}
+{% block main_content %}
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Book Cover</th>
+            <th>Book Title</th>
+            <th>Publisher</th>
+            <th>Read</th>
+            <th>Add to Bag</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>
+                {% if book.cover_image %}
+                    <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" width="80" />
+                {% else %}
+                    No image
+                {% endif %}
+            </td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.publisher }}</td>
+            <td>
+                {% if book.pdf_file %}
+                    <a href="{{ book.pdf_file.url }}" target="_blank" class="btn btn-primary btn-sm">View PDF</a>
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+           <td>
+                <form method="POST" action="{% url 'add_to_bag' book.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success btn-sm">Add to Bag</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">No books found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
