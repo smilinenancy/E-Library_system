@@ -22,7 +22,7 @@ from django.contrib.auth import views as auth_views
 urlpatterns = [
     path('', root_redirect, name='root_redirect'),
     path('home', home,name='home'),
-    path('readers', readers_tab),
+    path('readers/', readers_tab),
     path('readers/add',save_reader),
     path('books/',books_list, name='books'),
     # ... your other urls
@@ -32,7 +32,5 @@ urlpatterns = [
     path('add_to_bag/<int:book_id>/', add_to_bag, name='add_to_bag'),
     path('my_bag/', my_bag, name='my_bag'),
     path('signup/', signup_view, name='signup'),
-    path('delete-from-bag/<int:bag_item_id>/', delete_from_bag, name='delete_from_bag'),
-
-
+    path("delete-from-bag/<int:book_id>/", delete_from_bag, name="delete_from_bag"),
 ]

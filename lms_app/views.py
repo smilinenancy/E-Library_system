@@ -124,8 +124,14 @@ def remove_from_bag(request, book_id):
     return redirect('my_bag')  # replace with your bag page name
 
 @login_required
-def delete_from_bag(request, bag_item_id):
-    bag_item = get_object_or_404(Bag, id=bag_item_id)
+def delete_from_bag(request, book_id):
+    bag_item = get_object_or_404(BagItem, id=book_id)  # fetch BagItem, not Bag
+
+    # Optional: check ownership for security
+    if bag_item.bag.reader.user != request.user:
+        messages.error(request, "You don't have permission to remove this item.")
+        return redirect('my_bag')
+
     bag_item.delete()
     messages.success(request, "Book removed from your bag.")
-    return redirect('my_bag')  # Adjust with your actual bag view name
+    return redirect('my_bag')

@@ -51,3 +51,4 @@ def create_reader_for_user(sender, instance, created, **kwargs):
             reader_name=instance.username
         )
         Bag.objects.create(reader=reader_instance)
+        
